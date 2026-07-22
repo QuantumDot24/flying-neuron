@@ -50,7 +50,7 @@ export const PROJECTS = [
     imgSrc: projectYadraQwen,
     imgFit: "phone",
     accentColor: "#7F52FF",
-    link: "#",
+    link: "https://github.com/QuantumDot24/YadraQwen",
   },
   {
     id: 3,
@@ -61,7 +61,7 @@ export const PROJECTS = [
     imgSrc: projectYadraKoVa,
     imgFit: "code",
     accentColor: "#76B900",
-    link: "#",
+    link: "https://github.com/QuantumDot24/YadraKoVa",
   },
   {
     id: 4,
@@ -72,7 +72,7 @@ export const PROJECTS = [
     imgSrc: projectYadraTrain,
     imgFit: "phone",
     accentColor: "#3B82F6",
-    link: "#",
+    link: "https://github.com/QuantumDot24/YadraTrain",
   },
 ];
 
