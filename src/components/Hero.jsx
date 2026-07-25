@@ -77,7 +77,7 @@ const Hero = () => {
       <div className="flex flex-wrap gap-3 justify-center">
         {/* Primary CTA */}
         <a
-          href="/myresume.pdf"
+          href={`${import.meta.env.BASE_URL}myresume.pdf`}
           download
           className="group flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold text-black
                      transition-all duration-300 hover:scale-105 hover:shadow-xl"
