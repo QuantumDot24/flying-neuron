@@ -35,7 +35,6 @@ const Contact = () => {
                      transition-all duration-500 hover:shadow-2xl hover:shadow-white/30 hover:scale-105"
         >
           <RiMailFill className="h-6 w-6" />
-          neuroflying@gmail.com
           <RiArrowRightLine className="h-5 w-5 transition-transform group-hover:translate-x-1" />
         </a>
 
