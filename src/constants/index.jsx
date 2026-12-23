@@ -1,8 +1,9 @@
 // constants.ts
 import projectYadraCore from "../assets/yadra_core.png";
 import projectYadraQwen from "../assets/yadra_qwen.jpg";
-import projectYadraKoVa from "../assets/yadra_kova.png";
 import projectYadraTrain from "../assets/yadra_train.jpg";
+import projectYadraLoraEvals from "../assets/yadra_lora_evals.jpg";
+import projectYadraLoraLogs from "../assets/yadra_lora_logs.jpg";
 
 import pythonSVG from "../assets/python.svg";
 import pytorchSVG from "../assets/pytorch.svg";
@@ -17,6 +18,7 @@ import nnapiSVG from "../assets/android.svg";
 
 export const NAVIGATION_LINKS = [
   { label: "About", href: "#hero" },
+  { label: "Research", href: "#research" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
@@ -24,65 +26,80 @@ export const NAVIGATION_LINKS = [
 
 export const PROFILE = {
   name: "Ángel López",
-  role: "GPU & Systems Engineer",
+  headline: "I study how neural networks learn and implement behaviors.",
   subheading:
-    "Self-taught builder of inference and training engines from scratch in C++, Vulkan, and CUDA. No frameworks in the critical path — just custom kernels, memory pools, and dispatch graphs designed to run fast on real hardware, from mobile GPUs to NVIDIA Tensor Cores.",
+    "Independent machine learning researcher focused on mechanistic interpretability. I also train, fine-tune and optimize models, and build high-performance GPU systems with C++, CUDA, Vulkan and ARM.",
 };
 
 export const PROJECTS = [
   {
     id: 1,
-    title: "YadraCore",
+    title: "Yadra",
+    meta: "Research",
+    family: "Yadra",
     description:
       "Custom deep learning engine — training and inference — built from scratch on Vulkan compute shaders. Features a proprietary .yet serialization format and a shared codebase that runs on both Android and PC. Designed for efficiency on resource-constrained hardware.",
     techStack: ["C++", "Vulkan", "Python", "Custom Runtime"],
     imgSrc: projectYadraCore,
     imgFit: "code",
-    accentColor: "#E63946",
-    link: "#",
   },
-  {
+    {
     id: 2,
     title: "YadraQwen",
+    family: "Yadra",
+    kind: "Inference",
     description:
       "Android app running quantized Qwen3 0.6B fully on-device via YadraCore. 100% local inference through Vulkan — no cloud dependency, no internet required.",
     techStack: ["Kotlin", "Android", "Vulkan", "LLM", "Quantization"],
     imgSrc: projectYadraQwen,
-    imgFit: "phone",
-    accentColor: "#7F52FF",
+    imgFit: "square",
     link: "https://github.com/QuantumDot24/YadraQwen",
   },
   {
     id: 3,
-    title: "YadraKoVa",
-    description:
-      "CUDA-native deep learning engine built from scratch in C++23 for NVIDIA GPUs, a PyTorch-style C++ API, and CUDA Graph-based execution pipelines.",
-    techStack: ["C++23", "CUDA", "Tensor Cores", "WMMA", "Deep Learning"],
-    imgSrc: projectYadraKoVa,
-    imgFit: "code",
-    accentColor: "#76B900",
-    link: "https://github.com/QuantumDot24/YadraKoVa",
-  },
-  {
-    id: 4,
     title: "YadraTrain",
+    family: "Yadra",
+    kind: "Train",
     description:
       "On-device neural network training framework for Android (Mali GPU), built on YadraCore's Vulkan backend. Full pipeline validated end-to-end: MNIST, Fashion-MNIST, CIFAR-10, and autoencoder training entirely on-device, no cloud required.",
     techStack: ["Android", "Vulkan", "C++", "On-Device Training", "GLSL"],
     imgSrc: projectYadraTrain,
-    imgFit: "phone",
-    accentColor: "#3B82F6",
+    imgFit: "square",
     link: "https://github.com/QuantumDot24/YadraTrain",
   },
-];
 
+  {
+  id: 4,
+  title: "YadraLoRa",
+  family: "Yadra",
+  kind: "Fine-tuning",
+  description:
+    "LoRA fine-tuning of MiniCPM5-1B entirely on a phone CPU (Dimensity 8300 Ultra). Accuracy on 2,000 Emotion test examples went from 53.5% to 90.5% after 59 minutes of training, and PyTorch reproduces the result with the saved adapter.",
+  techStack: ["C++", "KleidiAI", "ARM", "LoRA", "Android"],
+  images: [projectYadraLoraEvals],
+  imgFit: "square",
+  link: "https://github.com/QuantumDot24/LoRaApp",
+},
+];
+export const RESEARCH = [
+  {
+    title: "Towards Mechanistic Plasticity: What Actually Settles When a Model Learns",
+    kind: "Research Paper",
+    date: "Dec 2026",
+    summary:
+      "Investigates how internal mechanisms evolve during fine-tuning of MiniCPM5-1B. Rank-1 consensus patches recover full-LoRA performance, while causal interventions reveal interactions between late-layer components and early MLPs. Also examines the relationship between behavioral convergence and internal representational stability. Exploratory study: one model, one task.",
+    link: "https://doi.org/10.5281/zenodo.25575984",
+   linkLabel: "Read on Zenodo · DOI",
+  },
+];
 export const SKILLS = {
   compute: {
     title: "GPU / Compute",
     subtitle: "Low-level acceleration",
     items: [
       { name: "Vulkan", icon: vulkanSVG, color: "#E63946" },    // 🔴 Rojo
-      { name: "CUDA", icon: cudaSVG, color: "#76B900" },        // 🟢 Verde
+      { name: "CUDA", icon: cudaSVG, color: "#76B900" },
+      { name: "ARM", icon: cudaSVG, color: "#76B900" },        // 🟢 Verde
     ],
   },
   ml: {
@@ -90,7 +107,7 @@ export const SKILLS = {
     subtitle: "Training & Inference",
     items: [
       { name: "PyTorch", icon: pytorchSVG, color: "#EE4C2C" },  // 🟠 Naranja
-      { name: "NNAPI", icon: nnapiSVG, color: "#3DDC84" },      // 🟢 Verde
+      { name: "Yadra", icon: nnapiSVG, color: "#3DDC84" },      // 🟢 Verde
     ],
   },
   core: {
@@ -107,8 +124,9 @@ export const SKILLS = {
     title: "Platforms",
     subtitle: "Deployment",
     items: [
-      { name: "Android", icon: androidSVG, color: "#3DDC84" },  // 🟢 Verde
-      { name: "Spring", icon: springSVG, color: "#6DB33F" },    // 🟢 Verde
+      { name: "Android", icon: androidSVG, color: "#3DDC84" },
+      { name: "Windows", icon: androidSVG, color: "#3DDC84" },
+      { name: "Linux", icon: androidSVG, color: "#3DDC84" },
     ],
   },
 };
